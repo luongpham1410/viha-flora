@@ -20,6 +20,18 @@
     if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }
 
+  /* ---------- Nút mở rộng một danh sách đã gấp bớt trên điện thoại ---------- */
+  $$('[data-more]').forEach(function (btn) {
+    var box = document.getElementById(btn.getAttribute('data-more'));
+    if (!box) return;
+    var more = btn.textContent, less = btn.getAttribute('data-less') || more;
+    btn.addEventListener('click', function () {
+      var open = box.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? less : more;
+    });
+  });
+
   /* ---------- Hộp thoại: khóa cuộn nền, nút Quay lại của điện thoại đóng hộp thoại ---------- */
   function openDialog(d) {
     if (d.open) return;
@@ -513,7 +525,8 @@
 
   var moreWrap = $('#units-more-wrap');
   var moreBtn = $('#units-more');
-  var LIMIT = 10;
+  /* Điện thoại hiện năm căn đầu, màn hình rộng hiện mười căn */
+  var LIMIT = window.matchMedia('(max-width: 759.98px)').matches ? 5 : 10;
   var showAll = false;
   function renderUnits() {
     if (!listEl) return;
@@ -613,7 +626,7 @@
       s += '<text x="' + c[0].toFixed(2) + '" y="' + (-c[1]).toFixed(2) + '"' + (on ? ' class="is-on"' : '') + '>' + u + '</text>';
     });
     // Kim chỉ hướng Bắc
-    s += '<g transform="translate(21 -9)"><path d="M0 4.6V-3.2M-1.9 -1 0 -3.6 1.9 -1" fill="none" stroke="#16201C" stroke-width=".45" stroke-linecap="round" stroke-linejoin="round"/><text class="p-north" x="0" y="-6">Bắc</text></g>';
+    s += '<g transform="translate(21 -9)"><path d="M0 4.6V-3.2M-1.9 -1 0 -3.6 1.9 -1" fill="none" stroke="#10291E" stroke-width=".45" stroke-linecap="round" stroke-linejoin="round"/><text class="p-north" x="0" y="-6">Bắc</text></g>';
     return s + '</svg>';
   }
 

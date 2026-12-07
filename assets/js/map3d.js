@@ -16,11 +16,11 @@
 
   function hex(h) { return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255, parseInt(h.substr(5, 2), 16) / 255]; }
   var C = {
-    ground: hex('#DCD2BF'), campus: hex('#E7DDCA'), park: hex('#B5C49D'), water: hex('#A3BBBD'), isle: hex('#C4CFB0'),
-    road0: hex('#F8F4EC'), road1: hex('#F4EFE5'), road2: hex('#EFE9DD'), path: hex('#E9E2D3'), rail: hex('#A49B8B'), site: hex('#E9E0CF'),
-    bld: hex('#E9E1D2'), apt: hex('#E6DECF'), base: hex('#B9AE99'),
+    ground: hex('#D3DDC6'), campus: hex('#E1E9D5'), park: hex('#A9C690'), water: hex('#A3BBBD'), isle: hex('#BFD2AB'),
+    road0: hex('#F8FAF3'), road1: hex('#F2F5EA'), road2: hex('#EBF0E2'), path: hex('#E3EAD7'), rail: hex('#98A48F'), site: hex('#DFE8D3'),
+    bld: hex('#E5ECDC'), apt: hex('#E2E9D8'), base: hex('#A8B59D'),
     tree1: hex('#8FA877'), tree2: hex('#7C976A'),
-    unit: hex('#FDFBF7'), sale: hex('#B5562E'), saleDim: hex('#E8CFC0'), core: hex('#EFE9DD'), podium: hex('#D2C8B6')
+    unit: hex('#FBFCF7'), sale: hex('#1F7A4E'), saleDim: hex('#CDE3C4'), core: hex('#EBF0E2'), podium: hex('#C5D0B9')
   };
 
   /* ---------- Hình học ---------- */
