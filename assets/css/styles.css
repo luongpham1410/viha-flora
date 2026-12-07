@@ -1898,3 +1898,134 @@ main section[id], #chon-can { scroll-margin-top: 0; }
 @media (max-width: 959.98px) {
   .hero-bg::after { background: linear-gradient(to top, rgba(14, 58, 41, .97) 0%, rgba(14, 58, 41, .9) 30%, rgba(10, 46, 32, .6) 52%, rgba(7, 37, 25, .4) 74%, rgba(7, 37, 25, .5) 100%); }
 }
+
+/* =====================================================================
+   Bản mười bốn: màn hình mở đầu không còn khối chỉ số, phần giá không còn danh sách từng căn
+   ===================================================================== */
+
+/* Cuối phần giá: một khối mời nhận bảng giá từng căn qua Phòng Kinh doanh */
+.price-ask { display: grid; gap: 24px; margin-top: clamp(40px, 5vw, 72px); padding: clamp(24px, 3.4vw, 48px); border-radius: var(--r-l); background: var(--card); }
+.price-ask p { margin-top: 12px; max-width: 36em; color: var(--ink-2); }
+.price-ask-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 900px) {
+  .price-ask { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 48px; }
+}
+@media (max-width: 519.98px) {
+  .price-ask-cta .btn { flex: 1 1 100%; }
+}
+/* Đường dẫn nhận bảng giá dưới bảng diện tích từng phòng */
+.plan-info .text-link { display: inline-block; }
+
+/* Từ khóa in đậm trong câu mô tả: mắt lướt là bắt được ý chính */
+main p > b { font-weight: 700; color: var(--ink); }
+main p.lead > b { font-weight: 600; color: var(--accent); }
+
+/* ---------- Nút nổi Zalo và gọi điện: hình Zalo, hình điện thoại, xếp dọc bên phải ở mọi cỡ màn hình ---------- */
+.zalo-mark { display: block; width: 38px; height: 38px; }
+.call-mark { display: block; width: 24px; height: 24px; }
+.fab a { border: 2px solid #FBFDF8; }
+.fab-call { background: #1B6E46; color: #FBFDF8; }
+@media (max-width: 959.98px) {
+  .fab { position: fixed; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: grid; gap: 12px; transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
+  .fab.is-away { opacity: 0; visibility: hidden; transform: translateY(10px); pointer-events: none; }
+  .fab a { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; text-decoration: none; box-shadow: 0 8px 22px rgba(7, 37, 25, .36); }
+  .fab-zalo { background: #0068FF; }
+  .fab-call::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 0 0 rgba(27, 110, 70, .5); animation: fab-ring 2.8s ease-out infinite; }
+  .fab-tip { display: none; }
+  .site-footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 960px) {
+  .fab a { box-shadow: 0 10px 26px rgba(7, 37, 25, .3); }
+  .fab a:hover { box-shadow: 0 14px 32px rgba(7, 37, 25, .36); }
+  .fab-call::before { inset: -2px; }
+}
+
+/* ---------- Điện thoại: ít chữ hơn, chữ mô tả rõ hơn, ảnh lớn hơn ---------- */
+@media (max-width: 759.98px) {
+  /* Thanh đầu trang: nút Nhận bảng giá thay cho biểu tượng gọi điện, vì nút gọi đã nổi bên phải */
+  .site-header .hotline { display: none; }
+  .site-header .header-cta { display: inline-flex; min-height: 38px; padding: 0 15px; font-size: .8125rem; }
+  .header-actions { gap: 14px; }
+
+  /* Chữ mô tả: đậm hơn một bậc và dùng màu mực chính */
+  .scene-text > p:not(.label), .block-head > p:not(.label), .gardens-lead > p:not(.label), .example-head p, .price-ask p, .plan-meta, .faq details p, .quality-list span, .garden-list li, .section-head > p:not(.label):not(.lead) { font-weight: 500; color: var(--ink); }
+  .nums dt, .figures dt { font-size: .9375rem; font-weight: 500; line-height: 1.45; color: var(--ink); }
+  .lead { font-size: 1.4rem; line-height: 1.36; }
+
+  /* Ảnh mở chương tràn hết bề ngang màn hình */
+  .chapter .ch-pic { margin-inline: calc(var(--gutter) * -1); border-radius: 0; aspect-ratio: 1 / 1; }
+  .chapter .ch-pic.ch-wide { aspect-ratio: 5 / 4; }
+  .chapter .ch-pic > picture > img, .chapter .ch-pic::after { border-radius: 0; }
+
+  /* Bảng thông tin: bảy giá trị ngắn, chữ lớn, xếp hai cột; bấm nút mới mở bảng đầy đủ */
+  .spec:not(.is-open) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .spec:not(.is-open) > div:not(.x-row) { display: block; padding: 16px 0 18px; }
+  .spec:not(.is-open) > .s-wide { grid-column: 1 / -1; }
+  .spec:not(.is-open) > .s-last { order: 9; }
+  .spec dt { color: var(--accent); }
+  .spec .m-only { display: block; }
+  .spec .m-only b { display: block; margin-top: 2px; font: 500 1.75rem/1.12 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+  .spec .m-only small { display: block; margin-top: 5px; font: 500 .875rem/1.4 var(--sans); color: var(--ink-2); }
+  .spec.is-open .d-only { display: inline !important; }
+  .spec.is-open .m-only { display: none; }
+
+  /* Khoảng cách: đi bộ và đi xe đứng cạnh nhau */
+  .reach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .reach > .block-head { grid-column: 1 / -1; }
+  .reach .ruler + .ruler { margin-top: 0; }
+  .reach .ruler-mode { min-height: 3.2em; }
+  .reach .ruler-line { padding-left: 22px; }
+  .reach .ruler-line li { display: block; padding: 7px 0 10px; }
+  .reach .ruler-line li::before { left: -22px; }
+  .reach .ruler-line b { display: block; font-size: 1.6rem; }
+  .reach .ruler-line span { display: block; margin-top: 2px; font-size: .875rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
+
+  /* Mặt bằng: diện tích từng phòng mở bằng nút */
+  .rooms { display: none; }
+  .rooms.is-open { display: grid; margin-top: 14px; animation: rise-in .4s var(--ease) both; }
+  .plan-info .more-btn { margin-top: 16px; }
+  .plan-info .text-link { display: block; width: max-content; margin-top: 18px; }
+}
+
+@media (max-width: 759.98px) {
+  /* Màn hình mở đầu: chữ và hai nút nằm gọn bên trái hai nút nổi */
+  .hero-lead { padding-right: 52px; }
+  .hero-cta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: min(100%, 236px); }
+  .hero-cta .btn { width: 100%; }
+
+  /* Tiêu đề lớn hơn một bậc, con số mang màu nhấn */
+  .section h2 { font-size: clamp(2.2rem, 9.6vw, 2.6rem); line-height: 1.08; }
+  .section h3 { font-size: clamp(1.9rem, 8.2vw, 2.25rem); line-height: 1.1; }
+  .spec .m-only b { color: var(--accent); }
+
+  /* Chương Phố: ba con số nằm trên thẻ xanh đậm như chương Vườn */
+  .ch-pho .nums-list { --ink: #F3F6EC; --ink-2: #D2E0D6; --accent: #C8E69E; --line-strong: rgba(243, 246, 236, .22); margin-top: 22px; padding: 8px 20px 10px; border-radius: var(--r); background: #0E3A29; box-shadow: 0 18px 44px rgba(14, 58, 41, .24); }
+  .ch-pho .nums-list > div:first-child { border-top: 0; }
+  .ch-pho .nums-list > div:last-child { border-bottom: 0; }
+  .ch-pho .nums-list dd { color: var(--ink); }
+  .ch-pho .ch-side .text-link { margin-top: 22px; }
+}
+
+@media (max-width: 759.98px) {
+  .spec:not(.is-open) > .s-last .m-only b { font-size: 1.45rem; line-height: 1.16; }
+}
+
+/* Con số mang màu nhấn ở mọi cỡ màn hình */
+.nums-list b, .figures dd { color: var(--accent); }
+
+/* Màn hình rộng: chữ mô tả dùng màu mực chính, chú thích dưới con số rõ hơn */
+@media (min-width: 760px) {
+  .scene-text > p:not(.label), .block-head > p:not(.label), .gardens-lead > p:not(.label), .example-head p, .price-ask p, .plan-meta, .faq details p, .ch-more { color: var(--ink); }
+  .nums dt, .figures dt { font-size: .9375rem; font-weight: 500; color: var(--ink); }
+}
+@media (min-width: 1280px) {
+  .scene-text > p:not(.label), .faq details p, .example-head p, .price-ask p, .plan-meta { font-size: 1.0625rem; }
+}
+@media (max-width: 959.98px) {
+  .fab a { width: 50px; height: 50px; }
+}
+/* Máy tính bảng: thanh ngang đã bỏ, nên nút Nhận bảng giá có mặt trên thanh đầu trang */
+@media (min-width: 760px) and (max-width: 959.98px) {
+  .site-header .header-cta { display: inline-flex; }
+  .header-actions { gap: 16px; }
+}

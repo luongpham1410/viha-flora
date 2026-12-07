@@ -109,7 +109,7 @@
     else if (dy < -6) setHeaderAway(false);
     if (Math.abs(dy) > 6 || y < 160) lastY = y;
     var past = y > window.innerHeight * 0.6;
-    if (past !== pastFirstScreen) { pastFirstScreen = past; if (actionBar) syncBar(); }
+    if (past !== pastFirstScreen) { pastFirstScreen = past; syncBar(); }
     var max = root.scrollHeight - window.innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
 
@@ -457,276 +457,6 @@
     });
   });
 
-  /* ---------- Danh sách căn mở bán ---------- */
-  var D = window.VF_DATA;
-  var FLOORS = ['1', '2', '3', '4', '5', '6', '6A', '8', '9', '10', '11', '12', '12A', '12B', '15', '16', '16A', '18', '19', '20', '21'];
-  var IMG = 'assets/img/';
-  var PLAN_IMG = {
-    '83.9': { src: IMG + 'mat-bang-can-01.jpg', w: 1014, h: 573, ref: '01' },
-    '69.04': { src: IMG + 'mat-bang-can-04.jpg', w: 1014, h: 753, ref: '04' },
-    '63.86': { src: IMG + 'mat-bang-can-10.jpg', w: 1018, h: 769, ref: '10' }
-  };
-  // Mô tả từng mã căn theo trang gốc.
-  var UT = {
-    '01': { bed: 3, corner: true, d: 'Căn góc ở cánh Nam. Logia hướng Đông, nhìn ra công viên.' },
-    '02': { bed: 3, corner: true, d: 'Căn góc ở cánh Nam. Logia hướng Tây, nhìn về thành phố.' },
-    '03': { bed: 2, corner: false, d: 'Căn giữa cánh Tây Bắc. Logia hướng Tây Nam, nhìn về trường học và thành phố.' },
-    '04': { bed: 2, corner: true, d: 'Căn góc đầu hồi cánh Tây Bắc. Logia hướng Tây Nam, nhìn về thành phố.' },
-    '05': { bed: 2, corner: true, d: 'Căn góc đầu hồi cánh Tây Bắc. Logia hướng Đông Bắc, phía Bệnh viện Nội tiết và tòa CT15.' },
-    '06': { bed: 2, corner: false, d: 'Căn giữa cánh Tây Bắc. Logia hướng Đông Bắc, nhìn về Bệnh viện Nội tiết và tòa CT15.' },
-    '06A': { bed: 2, corner: false, d: 'Căn giữa cánh Đông Bắc. Logia hướng Tây Bắc, nhìn về Bệnh viện Nội tiết và tòa CT15.' },
-    '08': { bed: 2, corner: true, d: 'Căn góc đầu hồi cánh Đông Bắc. Logia hướng Tây Bắc, nhìn một góc công viên.' },
-    '09': { bed: 2, corner: true, d: 'Căn góc đầu hồi cánh Đông Bắc. Logia hướng Đông Nam, phía công viên.' },
-    '10': { bed: 2, corner: false, d: 'Căn giữa cánh Đông Bắc. Logia hướng Đông Nam, nhìn toàn cảnh công viên 6 giác quan.' }
-  };
-  var DIRS = ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'];
-  function dirName(deg) { return DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8]; }
-
-  var PLANS = [
-    { name: 'Vay ngân hàng', sub: 'Lãi suất 0% trong 24 tháng', ck: 'Chiết khấu 5%', col: 3, loan: true },
-    { name: 'Thanh toán thông thường', sub: 'Theo 7 đợt', ck: 'Chiết khấu 7%', col: 4, sched: 4 },
-    { name: 'Thanh toán sớm', sub: '70% trong 30 ngày', ck: 'Chiết khấu 9%', col: 5, sched: 5 }
-  ];
-  var STAGE = {
-    '1': ['Đợt 1', 'Ký hợp đồng mua bán'],
-    '2': ['Đợt 2', 'Sau 30 ngày kể từ ngày ký hợp đồng'],
-    '3': ['Đợt 3', 'Sau 60 ngày kể từ ngày ký hợp đồng'],
-    '4': ['Đợt 4', 'Sau 120 ngày kể từ ngày ký hợp đồng'],
-    '5': ['Đợt 5', 'Sau 180 ngày kể từ ngày ký hợp đồng'],
-    'Bàn giao': ['Nhận nhà', 'Khi có thông báo nhận nhà, dự kiến tháng 7/2027'],
-    'Nhận sổ': ['Nhận sổ', 'Khi căn hộ được cấp giấy chứng nhận']
-  };
-
-  var nf = function (n, min, max) { return n.toLocaleString('vi-VN', { minimumFractionDigits: min || 0, maximumFractionDigits: max == null ? (min || 0) : max }); };
-  var ty = function (n) { return nf(n / 1e9, 2, 2) + ' tỷ'; };
-  var trieuM2 = function (n) { return nf(n / 1e6, 1, 1) + ' triệu/m²'; };
-  var vnd = function (n) { return nf(Math.round(n)) + ' đ'; };
-  var m2 = function (n) { return nf(n, 0, 2) + ' m²'; };
-  var pct = function (v) { return Math.round(v * 100) + '%'; };
-
-  var units = [];
-  if (D) {
-    units = Object.keys(D.price).map(function (key) {
-      var p = D.price[key];
-      var parts = key.split('-');
-      var t = UT[parts[1]];
-      return {
-        key: key, floor: parts[0], level: FLOORS.indexOf(parts[0]) + 1, unit: parts[1], code: parts[0] + parts[1],
-        area: p[0], unitPrice: p[1], list: p[2], prices: p,
-        bed: t.bed, corner: t.corner, desc: t.d, dir: dirName(D.geom.face[parts[1]])
-      };
-    });
-  }
-
-  var listEl = $('#units');
-  var countEl = $('#finder-count');
-  var emptyEl = $('#finder-empty');
-  var filters = $('#filters');
-
-  var moreWrap = $('#units-more-wrap');
-  var moreBtn = $('#units-more');
-  /* Điện thoại hiện năm căn đầu, màn hình rộng hiện mười căn */
-  var LIMIT = window.matchMedia('(max-width: 759.98px)').matches ? 5 : 10;
-  var showAll = false;
-  function renderUnits() {
-    if (!listEl) return;
-    var type = filters.elements.type.value;
-    var dir = filters.elements.dir.value;
-    var sort = filters.elements.sort.value;
-    var rows = units.filter(function (u) {
-      return (!type || String(u.area) === type) && (!dir || u.dir === dir);
-    });
-    rows.sort(function (a, b) {
-      if (sort === 'price-asc') return a.list - b.list;
-      if (sort === 'price-desc') return b.list - a.list;
-      if (sort === 'floor-asc') return a.level - b.level || a.list - b.list;
-      return b.level - a.level || a.list - b.list;
-    });
-    var total = rows.length;
-    var shown = showAll ? rows : rows.slice(0, LIMIT);
-    listEl.innerHTML = shown.map(function (u) {
-      var label = 'Căn ' + u.code + ', ' + u.bed + ' phòng ngủ, ' + m2(u.area) + ', tầng ' + u.floor + ', logia hướng ' + u.dir + ', giá niêm yết ' + ty(u.list) + '. Xem chi tiết';
-      return '<li><button class="unit" type="button" data-key="' + u.key + '" aria-label="' + esc(label) + '">' +
-        '<span class="u-code">Căn ' + u.code + '</span>' +
-        '<span class="u-meta">' + u.bed + ' phòng ngủ, ' + m2(u.area) + '<br>Tầng ' + u.floor + ', logia hướng ' + u.dir + '</span>' +
-        '<span class="u-price"><strong>' + ty(u.list) + '</strong><small>' + trieuM2(u.unitPrice) + '</small></span>' +
-        '<span class="u-col">' + u.bed + ' phòng ngủ' + (u.corner ? ', căn góc' : '') + '</span>' +
-        '<span class="u-col">' + m2(u.area) + '</span>' +
-        '<span class="u-col">' + u.floor + '</span>' +
-        '<span class="u-col">' + u.dir + '</span>' +
-        '<span class="u-col num">' + trieuM2(u.unitPrice) + '</span>' +
-        '<span class="u-col num"><strong>' + ty(u.list) + '</strong></span>' +
-        '<span class="u-more"><span class="u-more-short">Xem chi tiết</span>' + ICON('i-chevron', 'ic-sm') + '</span>' +
-        '</button></li>';
-    }).join('');
-    emptyEl.hidden = rows.length > 0;
-    $('.units-head').style.visibility = rows.length ? '' : 'hidden';
-    var head = total === units.length
-      ? units.length + ' căn đang mở bán.'
-      : 'Có ' + total + ' căn phù hợp.';
-    countEl.textContent = shown.length < total ? head + ' Đang hiện ' + shown.length + ' căn đầu.' : head;
-    moreWrap.hidden = shown.length >= total;
-    moreBtn.textContent = 'Xem thêm ' + (total - shown.length) + ' căn';
-    /* Sa bàn 3D tô đậm đúng những căn đang khớp bộ lọc */
-    lastKeys = rows.map(function (u) { return u.key; });
-    try { document.dispatchEvent(new CustomEvent('vf:units', { detail: { keys: lastKeys } })); } catch (err) {}
-  }
-  var lastKeys = null;
-  if (filters && units.length) {
-    filters.addEventListener('change', renderUnits);
-    filters.addEventListener('submit', function (e) { e.preventDefault(); });
-    $('#filters-reset').addEventListener('click', function () { filters.reset(); showAll = false; renderUnits(); });
-    moreBtn.addEventListener('click', function () {
-      showAll = true;
-      renderUnits();
-      var next = listEl.children[LIMIT];
-      if (next) next.querySelector('.unit').focus({ preventScroll: true });
-    });
-    renderUnits();
-    listEl.addEventListener('click', function (e) {
-      var b = e.target.closest('.unit');
-      if (b) openUnit(b.getAttribute('data-key'));
-    });
-  }
-  $$('[data-filter-type]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      filters.reset();
-      filters.elements.type.value = b.getAttribute('data-filter-type');
-      renderUnits();
-      scrollToId('chon-can');
-    });
-  });
-  /* Tới từ trang Căn hộ với loại căn đã chọn sẵn */
-  var wanted = /[?&]loai=([0-9.]+)/.exec(location.search);
-  if (wanted && filters && filters.elements.type) { filters.elements.type.value = wanted[1]; renderUnits(); }
-
-  /* ---------- Chi tiết một căn ---------- */
-  var unitDialog = $('#unit-dialog');
-  var unitBody = $('#unit-body');
-  var planIdx = 0;
-  var currentUnit = null;
-
-  function centroid(pts) {
-    var a = 0, x = 0, y = 0;
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i], q = pts[(i + 1) % pts.length], c = p[0] * q[1] - q[0] * p[1];
-      a += c; x += (p[0] + q[0]) * c; y += (p[1] + q[1]) * c;
-    }
-    return [x / (3 * a), y / (3 * a)];
-  }
-  function plateSvg(sel) {
-    var g = D.geom;
-    var path = function (pts) { return pts.map(function (p) { return p[0] + ',' + (-p[1]); }).join(' '); };
-    var s = '<svg viewBox="-31 -17 58 46" role="img" aria-label="Sơ đồ mặt bằng tầng, căn ' + sel + ' được tô màu">';
-    s += '<polygon class="p-slab" points="' + path(g.slab) + '"/>';
-    s += '<polygon class="p-core" points="' + path(g.core) + '"/>';
-    Object.keys(g.units).forEach(function (u) {
-      var on = u === sel, c = centroid(g.units[u]);
-      s += '<polygon class="p-unit' + (on ? ' is-on' : '') + '" points="' + path(g.units[u]) + '"/>';
-      s += '<text x="' + c[0].toFixed(2) + '" y="' + (-c[1]).toFixed(2) + '"' + (on ? ' class="is-on"' : '') + '>' + u + '</text>';
-    });
-    // Kim chỉ hướng Bắc
-    s += '<g transform="translate(21 -9)"><path d="M0 4.6V-3.2M-1.9 -1 0 -3.6 1.9 -1" fill="none" stroke="#10291E" stroke-width=".45" stroke-linecap="round" stroke-linejoin="round"/><text class="p-north" x="0" y="-6">Bắc</text></g>';
-    return s + '</svg>';
-  }
-
-  function scheduleHtml(u) {
-    var plan = PLANS[planIdx];
-    var price = u.prices[plan.col];
-    var rows = '', head, foot;
-    if (plan.loan) {
-      var sa = 0, sb = 0;
-      D.schedule.forEach(function (r) {
-        var a = r[2], b = r[3];
-        if (!a && !b) return;
-        sa += a; sb += b;
-        var st = STAGE[r[0]] || [r[0], r[1]];
-        rows += '<tr><td><strong>' + st[0] + '</strong><span>' + st[1] + '</span></td>' +
-          '<td>' + (a ? pct(a) + '<small>' + ty(a * price) + '</small>' : '<span class="sr-only">Không có</span>') + '</td>' +
-          '<td>' + (b ? pct(b) + '<small>' + ty(b * price) + '</small>' : '<span class="sr-only">Không có</span>') + '</td></tr>';
-      });
-      head = '<th scope="col">Đợt</th><th scope="col">Vốn tự có</th><th scope="col">Ngân hàng giải ngân</th>';
-      foot = '<td>Tổng</td><td>' + pct(sa) + '<small>' + ty(sa * price) + '</small></td><td>' + pct(sb) + '<small>' + ty(sb * price) + '</small></td>';
-    } else {
-      var total = 0;
-      D.schedule.forEach(function (r) {
-        var v = r[plan.sched];
-        if (!v) return;
-        total += v;
-        var st = STAGE[r[0]] || [r[0], r[1]];
-        rows += '<tr><td><strong>' + st[0] + '</strong><span>' + st[1] + '</span></td><td>' + pct(v) + '</td><td>' + vnd(v * price) + '</td></tr>';
-      });
-      head = '<th scope="col">Đợt</th><th scope="col">Tỷ lệ</th><th scope="col">Số tiền</th>';
-      foot = '<td>Tổng</td><td>' + pct(total) + '</td><td>' + vnd(price) + '</td>';
-    }
-    return '<div class="price-box"><small>Giá sau chiết khấu, đã gồm VAT</small>' +
-      '<p class="price-big">' + vnd(price) + '</p>' +
-      '<p class="price-save">Thấp hơn giá niêm yết ' + vnd(u.list - price) + ', tương đương ' + trieuM2(price / u.area) + '</p></div>' +
-      '<table class="sched' + (plan.loan ? ' is-loan' : '') + '"><caption>Tiến độ thanh toán</caption><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody><tfoot><tr>' + foot + '</tr></tfoot></table>' +
-      '<p class="note">' + (plan.loan ? 'Vay được tối đa 65% giá trị căn hộ, lãi suất hỗ trợ 0% trong 24 tháng. ' : '') +
-      'Tỷ lệ tính trên giá sau chiết khấu, đã gồm VAT, chưa gồm 2% kinh phí bảo trì nộp khi nhận nhà. Giá và chính sách cần được Phòng Kinh doanh xác nhận lại trước khi ký hợp đồng.</p>';
-  }
-
-  function openUnit(key) {
-    var u = units.filter(function (x) { return x.key === key; })[0];
-    if (!u) return;
-    currentUnit = u;
-    var img = PLAN_IMG[String(u.area)];
-    var typeText = u.bed === 3 ? '3 phòng ngủ, 2 WC và 1 phòng đa năng' : '2 phòng ngủ, 2 WC';
-    $('#unit-title').textContent = 'Căn ' + u.code;
-    $('#unit-sub').textContent = u.bed + ' phòng ngủ, ' + m2(u.area) + ', tầng ' + u.floor + ', logia hướng ' + u.dir;
-    unitBody.innerHTML =
-      '<div class="ud">' +
-        '<div class="ud-side">' +
-          '<div class="plate">' + plateSvg(u.unit) + '</div>' +
-          '<p class="plate-cap">Vị trí căn ' + u.unit + ' trên mặt bằng tầng ' + u.floor + '. Sơ đồ minh họa.</p>' +
-          '<p class="ud-desc">' + u.desc + '</p>' +
-          '<dl class="kv">' +
-            '<div><dt>Loại căn</dt><dd>' + typeText + (u.corner ? ', căn góc' : '') + '</dd></div>' +
-            '<div><dt>Diện tích thông thủy</dt><dd>' + m2(u.area) + '</dd></div>' +
-            '<div><dt>Tầng</dt><dd>' + u.floor + '</dd></div>' +
-            '<div><dt>Hướng logia</dt><dd>' + u.dir + '</dd></div>' +
-            '<div><dt>Đơn giá niêm yết</dt><dd>' + vnd(u.unitPrice) + '/m²</dd></div>' +
-            '<div><dt>Giá niêm yết, đã gồm VAT</dt><dd>' + vnd(u.list) + '</dd></div>' +
-          '</dl>' +
-          '<button class="media zoomable ud-plan" type="button" style="--ar:' + img.w + '/' + img.h + '" data-zoom="' + img.src + '" data-w="' + img.w + '" data-h="' + img.h + '" data-caption="Mặt bằng căn ' + m2(u.area) + '">' +
-            picture(img.src, img.w, img.h, 'Mặt bằng căn ' + typeText + ', ' + m2(u.area), '(min-width: 860px) 360px, calc(100vw - 40px)', true) +
-            '<span class="zoom-hint">' + ICON('i-zoom', 'ic-sm') + 'Phóng to</span></button>' +
-          (img.ref !== u.unit ? '<p class="plate-cap">Ảnh minh họa theo mặt bằng căn ' + img.ref + ' cùng loại. Bố trí thực tế của căn ' + u.unit + ' có thể đối xứng hoặc xoay hướng.</p>' : '') +
-        '</div>' +
-        '<div class="ud-main">' +
-          '<fieldset class="plans"><legend>Phương thức thanh toán</legend><div class="plan-opts">' +
-            PLANS.map(function (p, i) {
-              return '<label class="plan-opt"><input type="radio" name="plan" value="' + i + '"' + (i === planIdx ? ' checked' : '') + '><span><b>' + p.name + '</b><em>' + p.ck + '</em></span></label>';
-            }).join('') +
-          '</div></fieldset>' +
-          '<div id="ud-sched" aria-live="polite">' + scheduleHtml(u) + '</div>' +
-        '</div>' +
-        '<div class="ud-actions">' +
-          '<a class="btn btn-outline" href="tel:0923076789">' + ICON('i-phone') + 'Gọi điện</a>' +
-          '<button class="btn btn-primary" type="button" id="ud-ask">Nhận tư vấn căn này</button>' +
-        '</div>' +
-      '</div>';
-    openDialog(unitDialog);
-    unitBody.scrollTop = 0;
-  }
-  window.VF_APP = { units: units, openUnit: openUnit, keys: function () { return lastKeys; } };
-  if (unitBody) {
-    unitBody.addEventListener('change', function (e) {
-      if (e.target.name === 'plan') {
-        planIdx = +e.target.value;
-        $('#ud-sched').innerHTML = scheduleHtml(currentUnit);
-      }
-    });
-    unitBody.addEventListener('click', function (e) {
-      if (!e.target.closest('#ud-ask')) return;
-      var u = currentUnit;
-      var text = 'Căn ' + u.code + ', ' + u.bed + ' phòng ngủ, ' + m2(u.area);
-      closeDialog(unitDialog, { hash: 'chon-can' });
-      if (!openSignup('gia', text) && pageLead) { pageLead.setPurpose('gia'); pageLead.setInterest(text); scrollToId('bieu-mau'); }
-    });
-  }
-
   /* ---------- Biểu mẫu: trang không lưu thông tin, bước sau gửi qua Zalo hoặc điện thoại ---------- */
   function normPhone(v) { return v.replace(/[\s.\-()]/g, ''); }
   function lowerFirst(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
@@ -854,7 +584,7 @@
   $$('a[data-intent]').forEach(function (a) {
     if (a.closest('#menu')) return;
     a.addEventListener('click', function (e) {
-      if (openSignup(a.getAttribute('data-intent'))) e.preventDefault();
+      if (openSignup(a.getAttribute('data-intent'), a.getAttribute('data-interest'))) e.preventDefault();
     });
   });
   /* Tự mở một lần trong mỗi lượt xem, sau 6 giây, khi người xem không bận việc khác trên trang */
@@ -881,15 +611,13 @@
   });
 
   /* ---------- Thanh liên hệ nhanh: chưa hiện ở màn hình đầu, ẩn khi đã ở phần liên hệ hoặc khi đang nhập ---------- */
-  var actionBar = $('#action-bar');
   var contact = $('#lien-he');
   var contactVisible = false, typing = false;
   var zaloFloat = $('.zalo-float');
   function syncBar() {
-    actionBar.classList.toggle('is-away', !pastFirstScreen || contactVisible || typing);
-    if (zaloFloat) zaloFloat.classList.toggle('is-away', contactVisible);
+    if (zaloFloat) zaloFloat.classList.toggle('is-away', contactVisible || typing);
   }
-  if ('IntersectionObserver' in window && actionBar && contact) {
+  if ('IntersectionObserver' in window && zaloFloat && contact) {
     new IntersectionObserver(function (en) {
       contactVisible = en[0].isIntersecting;
       syncBar();
@@ -897,10 +625,14 @@
   }
   document.addEventListener('focusin', function (e) {
     typing = !!(e.target.matches && e.target.matches('input[type="text"], input[type="tel"], select'));
-    if (actionBar) syncBar();
+    syncBar();
   });
-  document.addEventListener('focusout', function () { typing = false; if (actionBar) syncBar(); });
-  if (actionBar) syncBar();
+  document.addEventListener('focusout', function () { typing = false; syncBar(); });
+  /* Đóng một cửa sổ khi con trỏ còn trong ô nhập: trình duyệt không báo focusout, nên xét lại ở đây */
+  document.addEventListener('close', function () {
+    setTimeout(function () { var a = document.activeElement; typing = !!(a && a.matches && a.matches('input[type="text"], input[type="tel"], select')); syncBar(); }, 0);
+  }, true);
+  syncBar();
 
   /* ---------- Hiện dần khi cuộn tới ---------- */
   var revealSel = '.rv';

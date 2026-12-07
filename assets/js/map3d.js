@@ -123,7 +123,7 @@
 
   /* ---------- Căn hộ ---------- */
   var unitNames = Object.keys(D.geom.units);
-  var saleKeys = Object.keys(D.price);
+  var saleKeys = D.sale || [];
   var saleId = {}; saleKeys.forEach(function (k, i) { saleId[k] = i + 1; });
   function unitInfo(key) {
     var list = APP.units || [];
@@ -343,7 +343,7 @@
       '</div>' +
       '<div class="m3-foot">' +
         (this.pickable ? '<ul class="m3-legend"><li><i class="is-sale"></i>Căn đang mở bán</li><li><i></i>Căn không thuộc đợt mở bán này</li></ul>'
-          : '<a class="text-link m3-more" href="#chon-can">Xem giá từng căn trên mô hình</a>') +
+          : '') +
         '<p class="m3-hint">Kéo để xoay mô hình. Phóng to, thu nhỏ bằng hai nút cộng, trừ.</p>' +
         '<p class="m3-credit">Mô hình minh họa, chiều cao công trình là ước lượng. Dữ liệu bản đồ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr-only"> (mở trang mới)</span></a>.</p>' +
       '</div>';
