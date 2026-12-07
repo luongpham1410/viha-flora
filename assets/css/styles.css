@@ -1687,8 +1687,10 @@ main section[id], #chon-can { scroll-margin-top: 0; }
 #chon-can, #bieu-mau { scroll-margin-top: calc(var(--hh) + 16px); }
 
 /* Phần nội dung nối tiếp phần mở chương cùng màu nền: thu khoảng trống giữa hai phần */
-.section:has(+ .follows) { padding-bottom: clamp(40px, 5vw, 76px); }
-.section.follows { padding-top: 0; }
+.section:has(+ .follows) { padding-bottom: clamp(44px, 5.5vw, 84px); }
+/* Cùng một nền nên không bo góc, không đè lên phần trước; flow-root để lề của khối đầu không lọt ra ngoài làm hở nền */
+.section.follows { display: flow-root; margin-top: 0; padding-top: 0; border-radius: 0; }
+.section.follows > .wrap > :first-child { margin-top: 0; }
 
 /* Chương 03: đoạn nói căn nào hợp với gia đình nào */
 .ch-more { max-width: 34em; color: var(--ink-2); }
@@ -1777,3 +1779,11 @@ main section[id], #chon-can { scroll-margin-top: 0; }
   .su-call { margin-top: 10px; padding-top: 10px; }
 }
 @media print { .signup { display: none !important; } }
+
+/* ---------- Rà khoảng cách (bản 12.1) ---------- */
+/* Nhãn nhỏ cách tiêu đề 20px ở mọi nơi, kể cả các khối có tiêu đề cấp ba */
+.block-head { gap: 20px; }
+.block-head h3 + p { margin-top: -4px; }
+.sa-ban .block-head { margin-bottom: clamp(24px, 3.2vw, 44px); }
+/* Chương 03: cột chữ đủ rộng để tiêu đề gọn trong hai dòng */
+@media (min-width: 1100px) { .ch-top-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
