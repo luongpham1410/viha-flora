@@ -2029,3 +2029,69 @@ main p.lead > b { font-weight: 600; color: var(--accent); }
   .site-header .header-cta { display: inline-flex; }
   .header-actions { gap: 16px; }
 }
+
+/* =====================================================================
+   Bản mười lăm: trang ngắn hơn ở mọi cỡ màn hình
+   ===================================================================== */
+
+/* ---------- Thông tin chính nằm ngay dưới lời giới thiệu: bảy giá trị ngắn, bảng đầy đủ mở bằng nút ---------- */
+.proj-facts { margin-top: clamp(36px, 4.6vw, 68px); }
+.proj-facts .spec { margin-top: 0; }
+.spec .s-full { display: none; }
+.spec .s-short { display: block; }
+.spec .x-row { display: none; }
+.spec.is-open .x-row { display: grid; animation: rise-in .4s var(--ease) both; }
+.spec.is-open .s-full { display: inline; }
+.spec.is-open .s-short { display: none; }
+.spec dt { color: var(--accent); }
+.spec:not(.is-open) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+.spec:not(.is-open) > div:not(.x-row) { display: block; padding: 16px 0 18px; }
+.spec:not(.is-open) > .s-wide { grid-column: 1 / -1; }
+.spec:not(.is-open) > .s-last { order: 9; }
+.spec .s-short b { display: block; margin-top: 2px; font: 500 1.75rem/1.12 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+.spec .s-short small { display: block; margin-top: 5px; font: 500 .875rem/1.4 var(--sans); color: var(--ink-2); }
+.spec:not(.is-open) > .s-last .s-short b { font-size: 1.45rem; line-height: 1.16; }
+.proj-facts .more-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 18px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink); font: 600 .875rem/1.2 var(--sans); letter-spacing: .02em; cursor: pointer; }
+.proj-facts .more-btn::after { content: ""; width: 9px; height: 9px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .3s var(--ease); }
+.proj-facts .more-btn[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+@media (min-width: 760px) {
+  .spec:not(.is-open) { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 2.6vw, 40px); }
+  .spec:not(.is-open) > .s-wide { grid-column: auto; }
+  .spec:not(.is-open) > .s-last { grid-column: span 2; }
+  .spec:not(.is-open) > div:not(.x-row) { padding: 20px 0 22px; }
+  .spec .s-short b { font-size: clamp(1.7rem, 2.3vw, 2.2rem); }
+  .spec:not(.is-open) > .s-last .s-short b { font-size: clamp(1.7rem, 2.3vw, 2.2rem); }
+  .spec.is-open { max-width: 980px; }
+}
+
+/* ---------- Tiện ích: tiêu đề đứng trên dải ảnh ---------- */
+.gallery-head, .section.follows > .wrap > .gallery-head { margin-top: clamp(48px, 6vw, 88px); margin-bottom: clamp(22px, 2.6vw, 36px); }
+.gallery-head + * { margin-top: 0; }
+#tien-ich .gallery { margin-top: 0; }
+
+/* ---------- Hạ tầng: tiêu đề rồi tới ba chủ đề ---------- */
+.infra-head { margin-bottom: clamp(26px, 3.2vw, 44px); }
+.infra-head + .tabs-infra { margin-top: 0; }
+
+/* ---------- Hai video cạnh nhau trong chương An nhiên ---------- */
+.film-pair { display: grid; gap: 28px; margin-top: clamp(40px, 5vw, 72px); }
+.film-pair .site-film, .film-pair .voices-film { max-width: none; margin: 0; }
+.film-pair figcaption { margin-top: 12px; text-align: center; font: 400 .8125rem/1.6 var(--sans); color: var(--ink-3); }
+/* Ảnh bìa video cư dân có sẵn dòng chữ và ba gương mặt: chỉ đặt nút phát ở giữa, tên video nằm ở chú thích bên dưới */
+.film-pair .voices-film .player-start { align-items: center; justify-content: center; padding: 0; background: linear-gradient(to top, rgba(14, 58, 41, .6) 0%, rgba(14, 58, 41, .26) 46%, rgba(14, 58, 41, .16) 100%); }
+.film-pair .voices-film .player-start > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.film-pair .player { border-radius: var(--r-l); box-shadow: 0 24px 60px rgba(16, 41, 30, .16); }
+@media (min-width: 760px) {
+  .film-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+  .film-pair .player-start { padding: 22px 24px; }
+  .film-pair .player-start strong { font-size: 1.35rem; }
+  .film-pair .play { width: 52px; height: 52px; }
+}
+
+@media (max-width: 759.98px) {
+  /* Ảnh mở chương thấp hơn một chút để trang ngắn lại */
+  .chapter .ch-pic { aspect-ratio: 4 / 3; }
+}
+
+/* Ảnh công viên trong khối sáu khu vườn chỉ hiện khi khối chia hai cột; ở màn hình hẹp ảnh mở chương ngay phía trên đã cho thấy công viên */
+@media (max-width: 1039.98px) { .gardens-lead .garden-media { display: none; } }
