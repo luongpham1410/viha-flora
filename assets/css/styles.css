@@ -1,17 +1,16 @@
 /* Viha Flora: toàn bộ kiểu dáng của trang. Viết cho điện thoại trước, mở rộng dần. */
 
-@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 600; font-display: swap; src: url(../fonts/cormorant-garamond-italic-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
-@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 600; font-display: swap; src: url(../fonts/cormorant-garamond-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(../fonts/cormorant-garamond-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
-@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(../fonts/cormorant-garamond-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/manrope-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
-@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/manrope-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../fonts/fraunces.woff2) format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 300 700; font-display: swap; src: url(../fonts/fraunces-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/be-vietnam-pro-400.woff2) format('woff2'); }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/be-vietnam-pro-500.woff2) format('woff2'); }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/be-vietnam-pro-600.woff2) format('woff2'); }
 
 /* ==========================================================================
    Viha Flora, bản thiết kế thứ sáu
    Ba nền thay nhau theo từng phần: màu lá đêm, nền ngà và nền giấy ấm. Một màu
-   nhấn duy nhất là màu đồng. Tiêu đề dùng Cormorant Garamond cỡ lớn, nửa sau
-   in nghiêng. Chữ đọc, nhãn, nút và bảng số dùng Manrope. Không dùng chữ in hoa.
+   nhấn duy nhất là màu đồng. Tiêu đề dùng Fraunces cỡ lớn, nửa sau
+   in nghiêng. Chữ đọc, nhãn, nút và bảng số dùng Be Vietnam Pro. Không dùng chữ in hoa.
    ========================================================================== */
 
 :root {
@@ -41,8 +40,8 @@
   --cta-2: #14573A;
   --on-cta: #FBFDF8;
 
-  --serif: 'Cormorant Garamond', 'Times New Roman', Times, serif;
-  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --serif: 'Fraunces', 'Times New Roman', Times, serif;
+  --sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   --max: 1520px;
   --gutter: clamp(20px, 3.4vw, 56px);
@@ -1622,31 +1621,31 @@ body::after { content: none; }
 .m3-canvas.is-over { cursor: pointer; }
 .m3-canvas.is-drag { cursor: grabbing; }
 .m3-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.m3-label { position: absolute; left: 0; top: 0; padding: 4px 9px 5px; border-radius: 7px; background: rgba(250, 252, 246, .95); color: #10291E; font: 600 12.5px/1.25 var(--sans, "Manrope", sans-serif); white-space: nowrap; box-shadow: 0 0 0 1px rgba(16, 41, 30, .12), 0 6px 16px rgba(16, 41, 30, .12); transition: opacity .18s var(--ease); }
+.m3-label { position: absolute; left: 0; top: 0; padding: 4px 9px 5px; border-radius: 7px; background: rgba(250, 252, 246, .95); color: #10291E; font: 600 12.5px/1.25 var(--sans); white-space: nowrap; box-shadow: 0 0 0 1px rgba(16, 41, 30, .12), 0 6px 16px rgba(16, 41, 30, .12); transition: opacity .18s var(--ease); }
 .m3-label::after { content: ""; position: absolute; left: calc(50% + var(--lx, 0px)); top: 100%; width: 1px; height: var(--lead, 14px); background: rgba(16, 41, 30, .6); }
 .m3-label.is-main { padding: 5px 11px 6px; background: #1B6E46; color: #fff; font-size: 13.5px; box-shadow: 0 6px 18px rgba(16, 41, 30, .22); }
 .m3-label.is-main::after { background: #1B6E46; width: 2px; margin-left: -1px; }
 .m3-label.is-below::after { top: auto; bottom: 100%; }
 .m3-label.is-off { opacity: 0; }
 .m3-views { position: absolute; left: 14px; top: 14px; display: flex; padding: 3px; border-radius: 999px; background: rgba(250, 252, 246, .95); box-shadow: 0 0 0 1px rgba(16, 41, 30, .12), 0 6px 16px rgba(16, 41, 30, .1); }
-.m3-views button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: #10291E; font: 600 14px/1 var(--sans, "Manrope", sans-serif); cursor: pointer; }
+.m3-views button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: #10291E; font: 600 14px/1 var(--sans); cursor: pointer; }
 .m3-views button[aria-pressed="true"] { background: #10291E; color: #F3F6EC; }
 .m3-tools { position: absolute; right: 14px; top: 14px; display: grid; gap: 6px; }
 .m3-tools button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(250, 252, 246, .95); color: #10291E; cursor: pointer; box-shadow: 0 0 0 1px rgba(16, 41, 30, .12), 0 6px 16px rgba(16, 41, 30, .1); }
 .m3-tools svg, .m3-card-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .m3-views button:focus-visible, .m3-tools button:focus-visible, .m3-card button:focus-visible { outline: 2px solid #1B6E46; outline-offset: 2px; }
 @media (hover: hover) { .m3-tools button:hover { background: #10291E; color: #F3F6EC; } .m3-views button[aria-pressed="false"]:hover { background: rgba(16, 41, 30, .08); } }
-.m3-north { position: absolute; right: 14px; bottom: 14px; display: grid; justify-items: center; gap: 2px; color: #10291E; font: 600 11.5px/1 var(--sans, "Manrope", sans-serif); pointer-events: none; }
+.m3-north { position: absolute; right: 14px; bottom: 14px; display: grid; justify-items: center; gap: 2px; color: #10291E; font: 600 11.5px/1 var(--sans); pointer-events: none; }
 .m3-north span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(250, 252, 246, .95); box-shadow: 0 0 0 1px rgba(16, 41, 30, .12); }
 .m3-north svg { width: 20px; height: 20px; fill: #1B6E46; }
-.m3-tip { position: absolute; left: 0; top: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 12px 9px; border-radius: 9px; background: #10291E; color: #F3F6EC; font: 500 13px/1.3 var(--sans, "Manrope", sans-serif); white-space: nowrap; pointer-events: none; }
+.m3-tip { position: absolute; left: 0; top: 0; z-index: 3; display: grid; gap: 2px; padding: 8px 12px 9px; border-radius: 9px; background: #10291E; color: #F3F6EC; font: 500 13px/1.3 var(--sans); white-space: nowrap; pointer-events: none; }
 .m3-tip b { font-weight: 700; font-size: 14px; }
 .m3-card { position: absolute; left: 14px; bottom: 14px; z-index: 2; width: min(300px, calc(100% - 28px)); padding: 18px 18px 16px; border-radius: 14px; background: #FAFCF6; color: #10291E; box-shadow: 0 0 0 1px rgba(16, 41, 30, .12), 0 18px 40px rgba(16, 41, 30, .2); }
-.m3-card-t { font: 600 1.75rem/1.1 var(--serif, "Cormorant Garamond", serif); }
+.m3-card-t { font: 600 1.75rem/1.1 var(--serif); }
 .m3-card-s { margin-top: 6px; color: #36483E; font-size: 14px; line-height: 1.5; }
 .m3-card-p { display: grid; gap: 2px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(16, 41, 30, .14); }
 .m3-card-p small { color: #36483E; font-size: 12.5px; }
-.m3-card-p strong { font: 600 1.6rem/1.1 var(--serif, "Cormorant Garamond", serif); font-variant-numeric: lining-nums; color: #1B6E46; }
+.m3-card-p strong { font: 600 1.6rem/1.1 var(--serif); font-variant-numeric: lining-nums; color: #1B6E46; }
 .m3-card-go { width: 100%; margin-top: 14px; }
 .m3-card-x { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: #10291E; cursor: pointer; }
 .m3-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin-top: 12px; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
@@ -2136,3 +2135,113 @@ main p.lead > b { font-weight: 600; color: var(--accent); }
 
 /* ---------- Điện thoại: thẻ khu vườn thấp hơn vì mỗi thẻ chỉ còn một cụm chữ ---------- */
 @media (max-width: 759.98px) { .garden-list li { min-height: 168px; } }
+
+/* =====================================================================
+   Bản mười bảy: phông chữ mới và cỡ chữ lớn hơn, khoảng cách, hộp thoại khoảng cách
+   ===================================================================== */
+
+/* ---------- Cỡ chữ: mọi cỡ tính theo rem lớn hơn một bậc; các dòng chữ nhỏ nhất được nâng thêm ---------- */
+html { font-size: 106.25%; }
+:root:root :is(.tl-date, .split-labels, .door-go, .g-sense, .places .dist, .note, figcaption, .handover-note, .gallery-count, .spec dt, .field label, .rooms dt, .tablist-seg span) { font-size: .875rem; }
+:root:root .consent { font-size: .8125rem; }
+:root:root :is(p.label, h4.label, .fact-cols h4) { font-size: .875rem; }
+:root:root :is(.door-no, .zoom-hint, .film-toggle, .film-toggle span, .player-start small) { font-size: .8125rem; }
+:root:root .btn { font-size: .875rem; font-weight: 600; letter-spacing: .01em; }
+strong, b { font-weight: 600; }
+
+/* ---------- Tiêu đề: Fraunces đậm hơn Cormorant ở cùng cỡ, nên giãn chữ bớt âm và dòng thoáng hơn một chút ---------- */
+h1, h2, h3 { font-optical-sizing: auto; }
+.section h2, .section h3 { letter-spacing: -.018em; line-height: 1.1; }
+h1 em, h2 em, h3 em { font-weight: 400; }
+
+/* ---------- Màn hình đầu ---------- */
+.hero h1 { font-weight: 400; letter-spacing: -.03em; line-height: 1; text-shadow: 0 2px 30px rgba(7, 37, 25, .5); }
+:root:root .hero p.label { font-size: .9375rem; letter-spacing: .04em; }
+@media (min-width: 960px) {
+  .hero h1 { font-size: clamp(3.6rem, min(8.2vw, 16svh), 8.2rem); line-height: .98; }
+  .hero-bg::after {
+    background:
+      linear-gradient(to top, rgba(9, 40, 28, .95) 0%, rgba(9, 40, 28, .84) 16%, rgba(9, 40, 28, .52) 34%, rgba(9, 40, 28, .16) 52%, rgba(9, 40, 28, 0) 66%),
+      linear-gradient(to right, rgba(7, 37, 25, .34) 0%, rgba(7, 37, 25, .12) 36%, rgba(7, 37, 25, 0) 56%),
+      linear-gradient(to bottom, rgba(7, 37, 25, .46) 0%, rgba(7, 37, 25, 0) 18%);
+  }
+}
+@media (max-width: 959.98px) {
+  .hero-bg::after { background: linear-gradient(to top, rgba(9, 40, 28, .97) 0%, rgba(9, 40, 28, .92) 28%, rgba(9, 40, 28, .62) 44%, rgba(9, 40, 28, .14) 62%, rgba(9, 40, 28, 0) 76%), linear-gradient(to bottom, rgba(7, 37, 25, .5) 0%, rgba(7, 37, 25, 0) 16%); }
+}
+
+/* ---------- Chữ của chương: số thứ tự đứng trước chữ lớn, ngang đỉnh chữ hoa, nên không chạm dấu của chữ ---------- */
+:root .cword, :root .pword { gap: .7rem; }
+:root .cword.cword > span, :root .pword.pword > span { order: 0; margin: calc(var(--cw) * .25) 0 0; font-size: .9375rem; }
+
+/* ---------- Thư viện ảnh: hai nút chuyển ảnh cách đường kẻ bên dưới ---------- */
+.gallery-bar { margin-top: 24px; }
+#tien-ich .more-amenities { margin-top: 30px; }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Chương Phố: nút mở hộp thoại khoảng cách ---------- */
+.pho-acts { display: grid; justify-items: start; gap: 18px; margin-top: 26px; }
+.pho-acts .text-link { margin-top: 0; }
+
+/* ---------- Hộp thoại khoảng cách ---------- */
+.dist-dlg { width: min(940px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: var(--r); background: #FAFCF6; color: #10291E; overflow: hidden; box-shadow: 0 40px 120px rgba(4, 20, 13, .5); }
+.dist-dlg[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: rise-in .42s var(--ease) both; }
+.dd-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px 24px; border-bottom: 1px solid var(--line); }
+.dd-top h2 { font: 500 clamp(1.45rem, 5.4vw, 1.9rem)/1.15 var(--serif); letter-spacing: -.012em; }
+.dd-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 4px; }
+.dd-body .places-grid { padding: 26px 0 30px; gap: 30px; }
+.dd-body .places li { font-size: 1rem; font-weight: 500; }
+.dd-body .places .dist { font-size: .9375rem; color: var(--accent); }
+@media (min-width: 640px) { .dd-body .places-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; } .dd-top { padding: 18px 18px 18px 36px; } .dd-body { padding-inline: 36px; } }
+
+/* ---------- Mặt bằng: câu vị trí căn chỉ hiện trên màn hình rộng ---------- */
+@media (max-width: 759.98px) { .plan-pos { display: none; } }
+
+/* ---------- Nội thất bàn giao: phần chi tiết mở rộng ---------- */
+.ho-more { margin-top: clamp(32px, 4vw, 56px); }
+
+/* ---------- Nút mở hộp thoại không mang mũi tên rời trang ---------- */
+.pho-acts .btn::after { display: none; }
+
+/* ---------- Hạ tầng: cỡ con số tính theo bề ngang của khối, để giá trị dài nhất ("925.600 tỷ", "19/5/2026") vừa với cột ---------- */
+.infra-panel .figures { container-type: inline-size; }
+.infra-panel .figures dd { font-size: clamp(1.3rem, 7.4cqi, 2.1rem); }
+@media (min-width: 760px) { .infra-panel .figures dd { font-size: clamp(1.25rem, 3.5cqi, 2.2rem); } }
+
+/* ---------- Chữ nghiêng cỡ lớn: nét mảnh hơn một bậc ---------- */
+.door-word, :root .cword > em, :root .pword > em { font-weight: 400; }
+
+/* ---------- Điện thoại: cỡ chữ vừa với bề ngang 360 đến 430 px ---------- */
+@media (max-width: 759.98px) {
+  .hero h1 { font-size: clamp(2.3rem, 11.4vw, 3.5rem); line-height: 1.02; }
+  :root:root .hero p.label { font-size: .8125rem; letter-spacing: .01em; }
+  :root:root .site-header .btn { font-size: .8125rem; padding-inline: 16px; gap: 10px; }
+  .door-word { font-size: clamp(1.6rem, 7.4vw, 2.2rem); white-space: nowrap; }
+  :root:root .split-labels { font-size: .8125rem; }
+  .tablist-index { gap: 20px; }
+  .dd-body .places li { grid-template-columns: 5.3rem minmax(0, 1fr); gap: 10px; font-size: .9375rem; }
+  .dd-body .places .dist { font-size: .875rem; }
+  :root .tablist-index button { font-size: .85rem; letter-spacing: 0; }
+}
+
+/* ---------- Chương Sống: cột con số rộng thêm cho vừa "3 thang máy" ---------- */
+.ch-song .nums-list > div { grid-template-columns: 10.6rem minmax(0, 1fr); }
+
+/* ---------- Con số và đơn vị: có khoảng hở, không dính nhau như "2logia" ---------- */
+.nums dd { gap: .4em; }
+
+/* ---------- Điện thoại: đầu trang, nhãn thanh vốn và hai nút chọn của biểu mẫu vừa một dòng ở cỡ chữ mới ---------- */
+@media (max-width: 759.98px) {
+  :root:root .site-header .brand { font-size: 1.25rem; }
+  :root:root .site-header .header-cta { padding-inline: 14px; }
+  :root:root .site-header .header-cta::after { display: none; }
+  :root:root:root .split-labels { font-size: .8125rem; white-space: nowrap; }
+  .seg { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+  :root:root .seg span { padding-inline: 4px; letter-spacing: 0; white-space: nowrap; }
+}
+
+/* ---------- Điện thoại rất hẹp (dưới 350 px): nút ở đầu trang nhường chỗ, hai nút chọn của biểu mẫu xếp dọc ---------- */
+@media (max-width: 349.98px) {
+  :root:root:root .site-header .header-cta { display: none; }
+  .seg { grid-template-columns: minmax(0, 1fr); }
+}

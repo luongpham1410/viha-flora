@@ -67,6 +67,10 @@
       b.addEventListener('click', function () { closeDialog(d); });
     });
   });
+  $$('[data-open]').forEach(function (b) {
+    var d = document.getElementById(b.getAttribute('data-open'));
+    if (d) b.addEventListener('click', function () { openDialog(d); });
+  });
   window.addEventListener('popstate', function () {
     var open = $$('dialog[open]');
     var top = open[open.length - 1];
