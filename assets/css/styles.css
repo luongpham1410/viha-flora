@@ -2095,3 +2095,44 @@ main p.lead > b { font-weight: 600; color: var(--accent); }
 
 /* Ảnh công viên trong khối sáu khu vườn chỉ hiện khi khối chia hai cột; ở màn hình hẹp ảnh mở chương ngay phía trên đã cho thấy công viên */
 @media (max-width: 1039.98px) { .gardens-lead .garden-media { display: none; } }
+
+/* =====================================================================
+   Bản mười sáu: ít chữ hơn, chữ còn lại đặt ở cỡ dễ đọc khi lướt
+   ===================================================================== */
+
+/* ---------- Ví dụ vốn tự có: câu trả lời là một con số lớn, căn làm ví dụ nằm ở dòng nhỏ bên dưới ---------- */
+.section .example h3 { font-size: clamp(1.45rem, 5.4vw, 1.7rem); }
+.example-head .ex-sum { margin-top: 10px; max-width: none; }
+.ex-sum b { display: block; font: 500 clamp(2.5rem, 10.5vw, 3.1rem)/1.04 var(--serif); letter-spacing: -.012em; font-variant-numeric: lining-nums; color: var(--ink); }
+.ex-sum span { display: block; margin-top: 14px; max-width: 30em; font: 500 .9375rem/1.55 var(--sans); color: var(--ink-2); }
+@media (min-width: 760px) {
+  .section .example h3 { font-size: clamp(1.5rem, 1.8vw, 1.9rem); }
+  .ex-sum b { font-size: clamp(2.8rem, 3.9vw, 4rem); }
+}
+.ex-sum b { white-space: nowrap; color: var(--accent); }
+
+/* ---------- Màn hình đầu: một dòng, cỡ chữ lớn hơn một bậc ---------- */
+@media (min-width: 960px) { .hero-row .hero-lead { font-size: 1.375rem; } }
+
+/* ---------- Bốn cánh cửa: cụm chữ ngắn chia dòng cho cân ---------- */
+.door-def { text-wrap: balance; }
+
+/* ---------- Giới thiệu: một câu, đặt ở cỡ chữ của câu dẫn ---------- */
+.scene-text > p.lead { max-width: 23em; font-size: clamp(1.3rem, 1.55vw, 1.5rem); line-height: 1.42; }
+
+/* ---------- Chương Phố và chương Sống: cột chữ chỉ còn ba con số nên con số lớn hơn, ảnh thấp hơn cho cân với cột ---------- */
+@media (min-width: 960px) {
+  .ch-split .ch-pic { aspect-ratio: 3 / 2; }
+  .ch-split .nums-list > div { padding: 24px 0 26px; }
+  .ch-split .nums-list b { font-size: clamp(3.4rem, 4.8vw, 4.5rem); }
+  .ch-split .nums-list dt { font-size: 1rem; }
+}
+
+/* ---------- Chữ mô tả còn lại trên màn hình rộng: đậm hơn một bậc để đọc lướt được ---------- */
+@media (min-width: 760px) {
+  .garden-list li > span:last-child { font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .quality-list span, .plan-meta, .faq details p, .block-head > p:not(.label), .panel-lead { font-weight: 500; }
+}
+
+/* ---------- Điện thoại: thẻ khu vườn thấp hơn vì mỗi thẻ chỉ còn một cụm chữ ---------- */
+@media (max-width: 759.98px) { .garden-list li { min-height: 168px; } }

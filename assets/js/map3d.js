@@ -344,8 +344,8 @@
       '<div class="m3-foot">' +
         (this.pickable ? '<ul class="m3-legend"><li><i class="is-sale"></i>Căn đang mở bán</li><li><i></i>Căn không thuộc đợt mở bán này</li></ul>'
           : '') +
-        '<p class="m3-hint">Kéo để xoay mô hình. Phóng to, thu nhỏ bằng hai nút cộng, trừ.</p>' +
-        '<p class="m3-credit">Mô hình minh họa, chiều cao công trình là ước lượng. Dữ liệu bản đồ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr-only"> (mở trang mới)</span></a>.</p>' +
+        '<p class="m3-hint">Kéo để xoay. Phóng to, thu nhỏ bằng nút cộng, trừ.</p>' +
+        '<p class="m3-credit">Mô hình minh họa. Dữ liệu bản đồ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr-only"> (mở trang mới)</span></a>.</p>' +
       '</div>';
     this.stage = h.querySelector('.m3-stage');
     this.canvas = h.querySelector('canvas');
