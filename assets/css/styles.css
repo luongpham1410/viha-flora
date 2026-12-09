@@ -2295,3 +2295,33 @@ h1 em, h2 em, h3 em { font-weight: 400; }
 @media (max-width: 759.98px) {
   :root:root:root .infra-panel h3 { font-size: 1.4rem; }
 }
+
+/* =====================================================================
+   Bản mười chín: chữ có chân nhẹ nét hơn, chữ nghiêng dễ đọc hơn
+   Fraunces đậm lên rất nhanh giữa độ đậm 360 và 400. Ở 400, tiêu đề và nhất là
+   vế in nghiêng thành một mảng chữ dày. Tiêu đề hạ xuống 350, vế nghiêng 320 và
+   không dồn chữ; con số lớn 350; chữ có chân cỡ vừa 370.
+   ===================================================================== */
+
+/* ---------- Tiêu đề và vế in nghiêng ---------- */
+:root:root:root :is(h2, h3) { font-weight: 350; }
+:root:root:root :is(h2, h3) em { font-weight: 320; letter-spacing: 0; }
+@media (min-width: 760px) {
+  :root:root:root :is(.section, .overview) h2 { font-variation-settings: 'opsz' 60; }
+}
+
+/* ---------- Chữ lớn in nghiêng và con số lớn ---------- */
+:root:root:root :is(.door-word, .cword > em, .pword > em) { font-weight: 350; }
+:root:root:root :is(.nums b, .nums-card b, .nums-list b, .ex-sum b, .figures dd, .figures-3 dd) { font-weight: 350; }
+
+/* ---------- Chữ có chân cỡ vừa ---------- */
+:root:root:root :is(.s-short b, .tablist-seg strong, .track strong, .contact-routes strong, .garden-list strong, .faq summary, .shot-cap, .player-start strong, .example-steps strong, .nums i, p.lead, .lead, .door-def, .quality-list strong, .tablist-index button) { font-weight: 370; }
+:root:root:root main p.lead > b { font-weight: 480; }
+
+/* ---------- Tiêu đề nhỏ trên nền đậm: đậm hơn một chút để nét mảnh không mất ---------- */
+:root:root:root .example-head h3 { font-weight: 370; }
+:root:root:root .example-head h3 em { font-weight: 350; }
+
+/* ---------- Tên dự án ở đầu và cuối trang: cùng độ đậm với phần còn lại ---------- */
+:root:root:root .site-header .brand { font-weight: 450; }
+:root:root:root :is(.footer-brand, .footer-mark) { font-weight: 400; }
